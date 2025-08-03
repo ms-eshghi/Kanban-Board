@@ -3,8 +3,15 @@ import { useState, useEffect } from "react";
 import "../../public/css/board.css";
 import type { BoardData } from "./Api&Interfaces";
 import { API_URL } from "./Api&Interfaces";
-
+import { useTranslation } from "react-i18next";//for changing language
 const Header = () => {
+
+//Changing language
+    const { t, i18n } =  useTranslation();
+    const handleChangeLanguage = (lang: string) => {
+    i18n.changeLanguage(lang);
+  };
+
   // State to hold the board data
   const [board, setBoard] = useState<BoardData | null>(null);
   // Get token and admin status from localStorage
@@ -60,17 +67,44 @@ const Header = () => {
     localStorage.removeItem("isAdmin");
   };
 // Render the header with the board title and logout button
-  return (
-    <div>
-      {/* Navbar contain title and logout button */}
-      <nav className="navbar">
-        <h1>Your Board</h1>
-        <button onClick={logout} className="logout-button">
-          Logout
-        </button>
-      </nav>
+return (
+  <header className="d-flex align-items-center justify-content-between px-3 py-4 border-bottom position-relative mt-1 ms-2 me-2 navbar">
+       {/* Header Title  */}
+    <h1
+      className="fw-bold text-left flex-grow-1 my-2 my-md-0"
+      style={{ fontWeight: 600, fontSize: "2rem" }}
+    >
+      {t("Your Board")}
+    </h1>
+   
+    {/*  Logout button */}
+    <button
+      onClick={logout}
+      className="btn btn-danger fw-semibold"
+      type="button"
+    >
+      {t("Logout")}
+    </button>
+     {/*  language buttons side by side */}
+    <div className="small">
+      <button
+        onClick={() => handleChangeLanguage("en")}
+        className="btn btn-link p-1 text-lowercase"
+        type="button"
+      >
+        en
+      </button>
+      <button
+        onClick={() => handleChangeLanguage("fi")}
+        className="btn btn-link p-1 text-lowercase"
+        type="button"
+      >
+        fi
+      </button>
     </div>
-  );
+  </header>
+);
+
 };
 
 export default Header;

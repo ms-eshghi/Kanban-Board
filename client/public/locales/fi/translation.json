@@ -1,0 +1,16 @@
+{
+    "login":"kirjautuminen",
+     "Logout":"Uloskirjautunminen",
+   "Users":"Käyttäjät",
+    "Boards":"laudat",
+    "Email":"Sähköposti",
+    "Act":"teko",
+"Board ID":"Raja-ID",
+"Owner":"Omistaja",
+    "register":"rekister",
+    "admin":"ylläpitäjä",
+    "board":"lauta",
+    "Your Board": "Sinun lautasi"
+   
+
+}

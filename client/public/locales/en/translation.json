@@ -1,0 +1,10 @@
+{
+   "users":"users",
+    "boards":"boards",
+    "login":"login",
+    "register":"register",
+    "admin":"admin",
+    "board":"board",
+    "Your Board": "Your Board",
+    "Logout":"logout"
+}

@@ -10,16 +10,18 @@ The aim of this project is to build a task management system that is comprehensi
 • CRUD operations for both columns and cards
 • Improvement on UX such as color-coded cards, renaming of columns, reloading of the board, etc.
 • Secure role-based access with an intuitive GUI
+• Language section buttons are available in the header for easy access
 
 <!-- Technology Stack -->
 
 Frontend: React+ Vite
 Backend: Express (Nodejs)
 Database: MongoDB
-Styling: CSS Modules
+Styling: CSS Modules, Bootstrap
 Auth: JWT & Role Check
 Deployment: local
 Versioning: GitHub
+Language: React-i18nex
 
 <!-- User Role and Permission -->
 
@@ -37,14 +39,15 @@ Admin: Manage all users and Boards through admin Panel
 
 <!-- Implemented Features -->
 
-User Registration: Register using email and password
-User Login:Login with form validation and JWT storag
-User Dashboard (Kanban Board):Add/remove/rename columns, add/move to another column / move with in column/delete color-coded cards
-Card Movement:Moving up/down in column or to other columns
-Admin Dashboard:An admin-only route: manage users and boards (delete/edit email)
-Column Menu Interaction::Rename, add cards, or delete columns with menu interactions
-Responsive Header: Logout and title display
-Board Data Reload: Auto-fetching of new board data after any CRUD operation
+-User Registration: Register using email and password
+-User Login:Login with form validation and JWT storag
+-User Dashboard (Kanban Board):Add/remove/rename columns, add/move to another column / move with in column/delete color-coded cards
+-Card Movement:Moving up/down in column or to other columns
+-Admin Dashboard:An admin-only route: manage users and boards (delete/edit email)
+-Column Menu Interaction::Rename, add cards, or delete columns with menu interactions
+-Responsive Header: Logout and title display
+-Board Data Reload: Auto-fetching of new board data after any CRUD operation
+-Translation: Language of header and admin page change English to Finnish by click on en and fi
 
 <!-- User Manual -->
 

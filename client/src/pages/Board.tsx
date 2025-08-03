@@ -10,7 +10,6 @@ import { API_URL } from "./Api&Interfaces";
 import type { BoardData, Column } from "./Api&Interfaces";
 import Header from "./Header";
 
-
 function Board() {
   // State to hold the board data and new column title
   // This is used to manage the board's columns and cards
@@ -79,13 +78,8 @@ function Board() {
       return;
     }
     // Fetch the updated board after adding the column
- const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
     setNewColTitle("");
   };
   //Remove a column by its ID
@@ -100,13 +94,8 @@ setBoard(updatedBoard);
     const res = await fetch(`${API_URL}/board`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
   };
 
 // Rename a column by its ID
@@ -131,13 +120,8 @@ setBoard(updatedBoard);
     const res = await fetch(`${API_URL}/board`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-   const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
   };
 
   // Add a new card to a column with given content and color
@@ -161,13 +145,8 @@ setBoard(updatedBoard);
       return;
     }
 // Update board state and reset input + close add card form
-const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
     setNewCardContent({
       ...newCardContent,
       [colId]: { content: "", color: "#ffffff" },
@@ -209,13 +188,8 @@ setBoard(updatedBoard);
       },
       body: JSON.stringify({ columns }),
     });
-const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
   };
   
   //remove a card by its ID
@@ -231,13 +205,8 @@ setBoard(updatedBoard);
     const res = await fetch(`${API_URL}/board`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-   const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
   };
   // Move card to another column by API call the refetches the board data
   // This function is called when the user selects a column from the dropdown
@@ -259,13 +228,8 @@ setBoard(updatedBoard);
     const res = await fetch(`${API_URL}/board`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-   const updatedBoard = (await res.json()) as BoardData;
-if (!updatedBoard.columns) {
-  console.error("Updated board data is invalid");
-  return;
-}
-setBoard(updatedBoard);
-
+    const updatedBoard = await res.json();
+    setBoard(updatedBoard);
   };
 
   //Render Loading if board is not yet loaded
@@ -372,7 +336,7 @@ setBoard(updatedBoard);
 
                    {/* Dropdown menu options */}
                   {columnMenuState[col._id] === "menu" && (
-                    <div className="dropdown-menu" tabIndex={0}>
+                    <div className="dropdown-menu " tabIndex={0}>
                       <button
                         onClick={() =>
                           setColumnMenuState((prev) => ({
@@ -501,7 +465,6 @@ setBoard(updatedBoard);
                 </div>
               )}
               {/* Display Cards */}
-              
               {col.cards.map((card, cardIdx) => (
                 <div
                   key={card._id}
@@ -563,8 +526,6 @@ setBoard(updatedBoard);
             </div>
           ))}
         </div>
-
-
       </div>
     </div>
   );

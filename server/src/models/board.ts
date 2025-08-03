@@ -4,6 +4,7 @@
 
 import mongoose, { Document, Schema } from "mongoose";
 
+
 //Define the structure of a Card subdocument
 interface ICard extends mongoose.Types.Subdocument {
   content: string;

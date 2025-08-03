@@ -5,8 +5,14 @@ import Header from "./Header";
 import { API_URL } from "./Api&Interfaces";
 import "../../public/css/board.css"
 import {FaTimes,FaCheck,FaEdit   } from "react-icons/fa";
+import { useTranslation } from "react-i18next";//for changing language
 
-const AdminPage = () => {
+//Changing language
+  
+ 
+const AdminPage = () => {  
+  //state to Traanslation
+  const { t, i18n } =  useTranslation();
   // State to hold users and boards data
   const [users, setUsers] = useState<any[]>([]);
   const [boards, setBoards] = useState<any[]>([]);
@@ -19,7 +25,7 @@ const AdminPage = () => {
   //State to selected tab
 const [activeTab, setActiveTab] = useState<"users" | "boards">("users");
 
-
+const isMobile = window.innerWidth < 576;
   //useEffect to fetch users and boards data when the component mounts
   useEffect(() => {
     // Check if token exists and if user is admin
@@ -130,29 +136,29 @@ const [activeTab, setActiveTab] = useState<"users" | "boards">("users");
     className={activeTab === "users" ? "active-tab" : ""}
     onClick={() => setActiveTab("users")}
   >
-    Users
+   {t("Users")}
   </button>
   <button
     className={activeTab === "boards" ? "active-tab" : ""}
     onClick={() => setActiveTab("boards")}
   >
-    Boards
+    {t("Boards")}
   </button>
 </div>
       
-      <div  className="table-wrapper">
+      <div  className="table-wrapper d-flex justify-content-center">
         {/* Show error message if any */}
         {error && <p >{error}</p>}
         {activeTab === "users" && ( //Tab users
         //  Users section 
         <section>
-          <h3 className="container">Users</h3>
-          <div className="table-section-wrapper">
-            <table className="table-section">
+          <h3 className="container mb-4">{t("Users")}</h3>
+          <div className="table-section-wrapper ">
+            <table className="table-section table table-bordered w-auto ">
               <thead >
                 <tr >
-                  <th >Email</th>
-                  <th >Actions</th>
+                  <th >{t("Email")}</th>
+                  <th className="fs-6">{t("Act")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -216,14 +222,14 @@ const [activeTab, setActiveTab] = useState<"users" | "boards">("users");
         // Boards Section
         
         <section >
-          <h3 className="container">Boards</h3>
+          <h3 className="container mb-4">{t("Boards")}</h3>
           <div className="table-section-wrapper">
-            <table className="table-section">
-  <thead>
-    <tr>
-      <th>Board ID</th>
-      <th>Owner</th>
-      <th>Actions</th>
+            <table className="table-section table table-bordered w-auto">
+  <thead >
+    <tr  style={{ fontSize: isMobile ? "8px" : "18px" }}>
+      <th>{t("Board ID")}</th>
+      <th>{t("Owner")}r</th>
+      <th >{t("Act")}</th>
     </tr>
   </thead>
   <tbody>
